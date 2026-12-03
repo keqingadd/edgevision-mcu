@@ -3,41 +3,23 @@
     "bottle"
   ],
   "ckpt": "model/artifacts/cls_bottle.pt",
-  "quantized_image_auroc": 0.7365,
-  "threshold": 31471,
-  "score_off": 47344,
+  "quantized_image_auroc": 0.9077,
+  "scheme": "per-channel 权重量化 + per-tensor 激活（99.9 分位标定）",
+  "act_pct": 99.9,
+  "threshold": 37088,
+  "score_off": -30461,
   "params": 3264,
   "weight_bytes": 3264,
+  "requant_bytes": 1280,
+  "w_scale_ratio_max_top1": 1.46,
   "eval_items": 46,
   "act_scales": {
     "a0": 0.007874,
-    "a1": 0.018624,
-    "a2": 0.028154,
-    "a3": 0.0313,
-    "a4": 0.032104,
-    "a5": 0.083578
-  },
-  "requant": {
-    "c1": [
-      2270268,
-      30
-    ],
-    "d2": [
-      3162237,
-      30
-    ],
-    "p2": [
-      4852664,
-      30
-    ],
-    "d3": [
-      5466517,
-      30
-    ],
-    "p3": [
-      2057593,
-      30
-    ]
+    "a1": 0.010094,
+    "a2": 0.003856,
+    "a3": 0.002706,
+    "a4": 0.003254,
+    "a5": 0.028303
   },
   "threshold_source": "训练集良品分数 99.5 分位"
 }

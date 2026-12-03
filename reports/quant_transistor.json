@@ -3,41 +3,23 @@
     "transistor"
   ],
   "ckpt": "model/artifacts/cls_transistor.pt",
-  "quantized_image_auroc": 0.8531,
-  "threshold": 301489,
-  "score_off": -266188,
+  "quantized_image_auroc": 0.8115,
+  "scheme": "per-channel 权重量化 + per-tensor 激活（99.9 分位标定）",
+  "act_pct": 99.9,
+  "threshold": 408534,
+  "score_off": -327333,
   "params": 3264,
   "weight_bytes": 3264,
+  "requant_bytes": 1280,
+  "w_scale_ratio_max_top1": 1.74,
   "eval_items": 76,
   "act_scales": {
     "a0": 0.007874,
-    "a1": 0.024153,
-    "a2": 0.017687,
-    "a3": 0.017538,
-    "a4": 0.014394,
-    "a5": 0.012445
-  },
-  "requant": {
-    "c1": [
-      1703567,
-      30
-    ],
-    "d2": [
-      7063675,
-      30
-    ],
-    "p2": [
-      5651766,
-      30
-    ],
-    "d3": [
-      8197986,
-      30
-    ],
-    "p3": [
-      6017336,
-      30
-    ]
+    "a1": 0.023379,
+    "a2": 0.011884,
+    "a3": 0.007988,
+    "a4": 0.005325,
+    "a5": 0.006549
   },
   "threshold_source": "训练集良品分数 99.5 分位"
 }

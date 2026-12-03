@@ -1,37 +1,37 @@
 {
   "bottle": {
     "float_auroc": 0.8923,
-    "int8_auroc": 0.7365,
+    "int8_auroc": 0.9077,
     "n_eval": 46,
     "n_defect": 26
   },
   "hazelnut": {
     "float_auroc": 1.0,
-    "int8_auroc": 0.992,
+    "int8_auroc": 0.9946,
     "n_eval": 68,
     "n_defect": 28
   },
   "screw": {
     "float_auroc": 0.9263,
-    "int8_auroc": 0.9202,
+    "int8_auroc": 0.9258,
     "n_eval": 89,
     "n_defect": 48
   },
   "carpet": {
     "float_auroc": 0.5347,
-    "int8_auroc": 0.5486,
+    "int8_auroc": 0.5268,
     "n_eval": 64,
     "n_defect": 36
   },
   "metal_nut": {
     "float_auroc": 0.8421,
-    "int8_auroc": 0.8056,
+    "int8_auroc": 0.8409,
     "n_eval": 60,
     "n_defect": 38
   },
   "transistor": {
     "float_auroc": 0.85,
-    "int8_auroc": 0.8531,
+    "int8_auroc": 0.8115,
     "n_eval": 76,
     "n_defect": 16
   }

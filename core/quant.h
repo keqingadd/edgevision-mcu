@@ -15,6 +15,16 @@ static inline int8_t ev_rq(int32_t acc, ev_requant q) {
     return (int8_t)v;
 }
 
+/* per-channel 版本：qs[oc] 是第 oc 个输出通道的 (mult, shift)。 */
+static inline int8_t ev_rq_c(int32_t acc, const ev_requant *qs, int oc) {
+    int64_t v = (int64_t)acc * (int64_t)qs[oc].mult;
+    v += (int64_t)1 << (qs[oc].shift - 1);
+    v >>= qs[oc].shift;
+    if (v > 127) v = 127;
+    if (v < -128) v = -128;
+    return (int8_t)v;
+}
+
 static inline int8_t ev_relu(int8_t v) { return v < 0 ? 0 : v; }
 
 #endif

@@ -2,6 +2,9 @@
 
     from model.reference import forward
     grid, logits = forward(q, img96_int8)
+
+q["rq_<layer>"] 可以是长度 2 的 (mult, shift)，也可以是 [Cout,2] 的逐通道表
+（当前导出脚本一律用 per-channel）。
 """
 from __future__ import annotations
 
@@ -9,8 +12,13 @@ import numpy as np
 
 
 def requant(acc: np.ndarray, q) -> np.ndarray:
-    mult, shift = int(q[0]), int(q[1])
-    v = (acc.astype(np.int64) * mult + (1 << (shift - 1))) >> shift
+    q = np.asarray(q)
+    if q.ndim == 1:
+        mult, shift = int(q[0]), int(q[1])
+    else:                                  # per-channel：[Cout,2]，对最后一维广播
+        mult, shift = q[:, 0].astype(np.int64), q[:, 1].astype(np.int64)
+    v = (acc.astype(np.int64) * mult + (np.int64(1) << (shift - 1))) >> shift
+
     return np.clip(v, -128, 127)
 
 
@@ -44,7 +52,7 @@ def forward(q: dict, img: np.ndarray):
     x = np.asarray(img, dtype=np.int8)
     if x.ndim == 2:
         x = x[:, :, None]
-    a1 = np.maximum(conv3x3s2(x, q["c1"], q["rq_c1"], -128), 0)
+    a1 = np.maximum(conv3x3s2(x, q["c1"], q["rq_c1"], 0), 0)   # 零填充补 0，不是 -128
     a2 = np.maximum(conv3x3s2(a1, q["d2"], q["rq_d2"], 0, depthwise=True), 0)
     a3 = np.maximum(pointwise(a2, q["p2"], q["rq_p2"]), 0)
     a4 = np.maximum(conv3x3s2(a3, q["d3"], q["rq_d3"], 0, depthwise=True), 0)

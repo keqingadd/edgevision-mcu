@@ -3,41 +3,23 @@
     "carpet"
   ],
   "ckpt": "model/artifacts/cls_carpet.pt",
-  "quantized_image_auroc": 0.5486,
-  "threshold": 43192,
-  "score_off": -33003,
+  "quantized_image_auroc": 0.5268,
+  "scheme": "per-channel 权重量化 + per-tensor 激活（99.9 分位标定）",
+  "act_pct": 99.9,
+  "threshold": 117532,
+  "score_off": -99674,
   "params": 3264,
   "weight_bytes": 3264,
+  "requant_bytes": 1280,
+  "w_scale_ratio_max_top1": 1.66,
   "eval_items": 64,
   "act_scales": {
     "a0": 0.007874,
-    "a1": 0.02337,
-    "a2": 0.024123,
-    "a3": 0.018103,
-    "a4": 0.024416,
-    "a5": 0.035063
-  },
-  "requant": {
-    "c1": [
-      2332272,
-      30
-    ],
-    "d2": [
-      6201904,
-      30
-    ],
-    "p2": [
-      8677922,
-      30
-    ],
-    "d3": [
-      5282434,
-      30
-    ],
-    "p3": [
-      3977526,
-      30
-    ]
+    "a1": 0.016072,
+    "a2": 0.014901,
+    "a3": 0.012349,
+    "a4": 0.010743,
+    "a5": 0.010295
   },
   "threshold_source": "训练集良品分数 99.5 分位"
 }

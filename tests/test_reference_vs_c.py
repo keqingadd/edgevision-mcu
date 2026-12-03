@@ -10,7 +10,7 @@ import pytest
 
 from tests.conftest import REPO
 
-ART = REPO / "model" / "artifacts" / "quant.npz"
+ART = REPO / "model" / "artifacts" / "quant_bottle.npz"   # 固件里烧的是 bottle 权重
 # MinGW 的驱动按 ANSI 代码页解析自身安装路径，安装目录含中文时链接器找不到
 # crt*.o / -lmsvcrt，所以优先用纯 ASCII 路径下的副本（C:/mingw64real）。
 GCC_CANDIDATES = [
@@ -31,7 +31,7 @@ def _gcc() -> Path | None:
 def lib():
     gcc = _gcc()
     if gcc is None or not ART.exists():
-        pytest.skip("缺 gcc 或 model/artifacts/quant.npz")
+        pytest.skip("缺 gcc 或 model/artifacts/quant_bottle.npz")
     # 链接器同样按 ANSI 解析路径：输出到纯 ASCII 的临时目录，不落进含中文的仓库路径
     out = Path(tempfile.gettempdir()) / ("libmodel.dll" if sys.platform == "win32" else "libmodel.so")
     cmd = [str(gcc), "-O2", "-shared", "-Icore", "-o", str(out),

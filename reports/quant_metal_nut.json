@@ -3,41 +3,23 @@
     "metal_nut"
   ],
   "ckpt": "model/artifacts/cls_metal_nut.pt",
-  "quantized_image_auroc": 0.8056,
-  "threshold": 87221,
-  "score_off": -76256,
+  "quantized_image_auroc": 0.8409,
+  "scheme": "per-channel 权重量化 + per-tensor 激活（99.9 分位标定）",
+  "act_pct": 99.9,
+  "threshold": 201019,
+  "score_off": -173349,
   "params": 3264,
   "weight_bytes": 3264,
+  "requant_bytes": 1280,
+  "w_scale_ratio_max_top1": 2.04,
   "eval_items": 60,
   "act_scales": {
     "a0": 0.007874,
-    "a1": 0.041613,
-    "a2": 0.038165,
-    "a3": 0.031037,
-    "a4": 0.017298,
-    "a5": 0.024785
-  },
-  "requant": {
-    "c1": [
-      1507340,
-      30
-    ],
-    "d2": [
-      7370654,
-      30
-    ],
-    "p2": [
-      9406452,
-      30
-    ],
-    "d3": [
-      12833418,
-      30
-    ],
-    "p3": [
-      3470429,
-      30
-    ]
+    "a1": 0.041276,
+    "a2": 0.027735,
+    "a3": 0.01591,
+    "a4": 0.013023,
+    "a5": 0.008192
   },
   "threshold_source": "训练集良品分数 99.5 分位"
 }

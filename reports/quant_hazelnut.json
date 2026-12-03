@@ -3,41 +3,23 @@
     "hazelnut"
   ],
   "ckpt": "model/artifacts/cls_hazelnut.pt",
-  "quantized_image_auroc": 0.992,
-  "threshold": 137250,
-  "score_off": -97805,
+  "quantized_image_auroc": 0.9946,
+  "scheme": "per-channel 权重量化 + per-tensor 激活（99.9 分位标定）",
+  "act_pct": 99.9,
+  "threshold": 191174,
+  "score_off": -126998,
   "params": 3264,
   "weight_bytes": 3264,
+  "requant_bytes": 1280,
+  "w_scale_ratio_max_top1": 2.0,
   "eval_items": 68,
   "act_scales": {
     "a0": 0.007874,
-    "a1": 0.017504,
-    "a2": 0.014382,
-    "a3": 0.013552,
-    "a4": 0.014903,
-    "a5": 0.020126
-  },
-  "requant": {
-    "c1": [
-      2518585,
-      30
-    ],
-    "d2": [
-      7656032,
-      30
-    ],
-    "p2": [
-      8061503,
-      30
-    ],
-    "d3": [
-      6119875,
-      30
-    ],
-    "p3": [
-      6421025,
-      30
-    ]
+    "a1": 0.014996,
+    "a2": 0.008896,
+    "a3": 0.006409,
+    "a4": 0.005531,
+    "a5": 0.01474
   },
   "threshold_source": "训练集良品分数 99.5 分位"
 }

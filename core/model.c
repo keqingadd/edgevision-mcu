@@ -28,7 +28,7 @@ static inline int8_t clamp_i8(int32_t v)
 
 /* 3x3 stride 2 depthwise：权重 [C][9]，每个通道只和自己的 3x3 做乘加 */
 static void dwconv3x3s2(const int8_t *in, int h, int w, int ch, const int8_t *wgt,
-                        ev_requant q, int8_t *out, int oh, int ow)
+                        const ev_requant *q, int8_t *out, int oh, int ow)
 {
     for (int oy = 0; oy < oh; oy++) {
         for (int ox = 0; ox < ow; ox++) {
@@ -45,7 +45,7 @@ static void dwconv3x3s2(const int8_t *in, int h, int w, int ch, const int8_t *wg
                         acc += (int32_t)in[((size_t)iy * w + ix) * ch + c] * wk[ky * 3 + kx];
                     }
                 }
-                int8_t v = ev_rq(acc, q);
+                int8_t v = ev_rq_c(acc, q, c);
                 op[c] = v > 0 ? v : 0;
             }
         }
@@ -54,7 +54,7 @@ static void dwconv3x3s2(const int8_t *in, int h, int w, int ch, const int8_t *wg
 
 /* 1x1 卷积 */
 static void pwconv(const int8_t *in, int hw, int cin, const int8_t *wgt,
-                   int cout, ev_requant q, int8_t *out)
+                   int cout, const ev_requant *q, int8_t *out)
 {
     for (int i = 0; i < hw; i++) {
         const int8_t *xp = in + (size_t)i * cin;
@@ -62,7 +62,7 @@ static void pwconv(const int8_t *in, int hw, int cin, const int8_t *wgt,
             const int8_t *wp = wgt + (size_t)oc * cin;
             int32_t acc = 0;
             for (int c = 0; c < cin; c++) acc += (int32_t)xp[c] * wp[c];
-            int8_t v = ev_rq(acc, q);
+            int8_t v = ev_rq_c(acc, q, oc);
             out[(size_t)i * cout + oc] = v > 0 ? v : 0;
         }
     }
@@ -72,7 +72,8 @@ static int32_t g_max[64];
 
 int model_forward(const int8_t *img, int8_t grid[16], int32_t logits[2])
 {
-    /* 1) conv 1->16，零填充用 -128（对应实数 0） */
+    /* 1) conv 1->16：零填充必须补 0。输入按 x*127 归一化，q=0 就是实数 0；
+     * 补 -128 等于在图像外面加一圈黑边，bottle 的 AUROC 会从 0.89 掉到 0.72。 */
     for (int oy = 0; oy < C1_H; oy++) {
         for (int ox = 0; ox < C1_W; ox++) {
             for (int oc = 0; oc < 16; oc++) {
@@ -82,26 +83,26 @@ int model_forward(const int8_t *img, int8_t grid[16], int32_t logits[2])
                     int iy = oy * 2 + ky - 1;
                     for (int kx = 0; kx < 3; kx++) {
                         int ix = ox * 2 + kx - 1;
-                        int8_t v = -128;
+                        int8_t v = 0;
                         if (iy >= 0 && iy < EV_IN_H && ix >= 0 && ix < EV_IN_W)
                             v = img[(size_t)iy * EV_IN_W + ix];
                         acc += (int32_t)v * wk[ky * 3 + kx];
                     }
                 }
-                int8_t r = ev_rq(acc, (ev_requant)EV_RQ_C1);
+                int8_t r = ev_rq_c(acc, RQ_C1, oc);
                 buf_a[((size_t)oy * C1_W + ox) * 16 + oc] = r > 0 ? r : 0;
             }
         }
     }
 
     /* 2) depthwise 16, stride 2 */
-    dwconv3x3s2(buf_a, C1_H, C1_W, 16, W_D2, (ev_requant)EV_RQ_D2, buf_b, C2_H, C2_W);
+    dwconv3x3s2(buf_a, C1_H, C1_W, 16, W_D2, RQ_D2, buf_b, C2_H, C2_W);
     /* 3) pointwise 16->32 */
-    pwconv(buf_b, C2_H * C2_W, 16, W_P2, 32, (ev_requant)EV_RQ_P2, buf_c);
+    pwconv(buf_b, C2_H * C2_W, 16, W_P2, 32, RQ_P2, buf_c);
     /* 4) depthwise 32, stride 2 */
-    dwconv3x3s2(buf_c, C2_H, C2_W, 32, W_D3, (ev_requant)EV_RQ_D3, buf_d, C3_H, C3_W);
+    dwconv3x3s2(buf_c, C2_H, C2_W, 32, W_D3, RQ_D3, buf_d, C3_H, C3_W);
     /* 5) pointwise 32->64 */
-    pwconv(buf_d, C3_H * C3_W, 32, W_P3, 64, (ev_requant)EV_RQ_P3, buf_e);
+    pwconv(buf_d, C3_H * C3_W, 32, W_P3, 64, RQ_P3, buf_e);
 
     /* 6) 全局 max（通道内） */
     for (int c = 0; c < 64; c++) g_max[c] = -128;
