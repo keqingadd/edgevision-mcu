@@ -1,5 +1,9 @@
 # EdgeVision-MCU：把缺陷检测模型搬到 Cortex-M4（INT8 + 真固件 + Renode）
 
+[![CI](https://github.com/keqingadd/edgevision-mcu/actions/workflows/ci.yml/badge.svg)](https://github.com/keqingadd/edgevision-mcu/actions/workflows/ci.yml)
+![INT8](https://img.shields.io/badge/quant-int8%20per--tensor-blue)
+![weights](https://img.shields.io/badge/weights-3.2%20KB-success)
+
 一条链路走完：**PC 上训练 → 量化成 int8 权重表（3.2 KB）→ 纯 C 推理内核 → 交叉编译出 STM32F4 固件 → Renode 里跑真 ELF，串口回报判定结果**。
 没有 GPU、没有框架运行时、没有操作系统：目标板 RAM 只有 128 KB，Flash 1 MB，C 内核全部用整数乘加。
 
