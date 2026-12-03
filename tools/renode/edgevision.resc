@@ -1,0 +1,9 @@
+:name: edgevision-mcu
+mach create "edgevision"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery.repl
+sysbus LoadELF @D:/求职资料/default-workspace/edgevision-mcu/build/firmware.elf
+emulation CreateServerSocketTerminal 6001 "cam" false
+emulation CreateServerSocketTerminal 6002 "out" false
+connector Connect sysbus.usart2 cam
+connector Connect sysbus.usart1 out
+start

@@ -1,0 +1,43 @@
+{
+  "cats": [
+    "bottle"
+  ],
+  "ckpt": "model/artifacts/cls_bottle.pt",
+  "quantized_image_auroc": 0.7365,
+  "threshold": 31471,
+  "score_off": 47344,
+  "params": 3264,
+  "weight_bytes": 3264,
+  "eval_items": 46,
+  "act_scales": {
+    "a0": 0.007874,
+    "a1": 0.018624,
+    "a2": 0.028154,
+    "a3": 0.0313,
+    "a4": 0.032104,
+    "a5": 0.083578
+  },
+  "requant": {
+    "c1": [
+      2270268,
+      30
+    ],
+    "d2": [
+      3162237,
+      30
+    ],
+    "p2": [
+      4852664,
+      30
+    ],
+    "d3": [
+      5466517,
+      30
+    ],
+    "p3": [
+      2057593,
+      30
+    ]
+  },
+  "threshold_source": "训练集良品分数 99.5 分位"
+}

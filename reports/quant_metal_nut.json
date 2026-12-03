@@ -1,0 +1,43 @@
+{
+  "cats": [
+    "metal_nut"
+  ],
+  "ckpt": "model/artifacts/cls_metal_nut.pt",
+  "quantized_image_auroc": 0.8056,
+  "threshold": 87221,
+  "score_off": -76256,
+  "params": 3264,
+  "weight_bytes": 3264,
+  "eval_items": 60,
+  "act_scales": {
+    "a0": 0.007874,
+    "a1": 0.041613,
+    "a2": 0.038165,
+    "a3": 0.031037,
+    "a4": 0.017298,
+    "a5": 0.024785
+  },
+  "requant": {
+    "c1": [
+      1507340,
+      30
+    ],
+    "d2": [
+      7370654,
+      30
+    ],
+    "p2": [
+      9406452,
+      30
+    ],
+    "d3": [
+      12833418,
+      30
+    ],
+    "p3": [
+      3470429,
+      30
+    ]
+  },
+  "threshold_source": "训练集良品分数 99.5 分位"
+}

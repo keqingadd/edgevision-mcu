@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  host-tests:
+    name: 固件构建 + 主机侧测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装 ARM GCC 与 Python 依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-arm-none-eabi
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: 交叉编译固件
+        run: |
+          make firmware
+          test -s build/firmware.elf
+      - name: 主机侧 pytest（不含 Renode）
+        run: python -m pytest tests -m "not slow" -q --html=reports/pytest.html --self-contained-html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-html
+          path: reports/pytest.html
+
+  renode-e2e:
+    name: Renode 真固件端到端
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装 ARM GCC、依赖与 Renode
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-arm-none-eabi
+          pip install -r requirements-dev.txt
+          curl -sSL -o renode.tar.gz https://github.com/renode/renode/releases/download/v1.17.1/renode-1.17.1.linux-portable.tar.gz
+          tar xzf renode.tar.gz
+          echo "RENODE_PATH=$PWD/renode_1.17.1_portable/renode" >> $GITHUB_ENV
+      - name: 编译并跑端到端
+        env:
+          MVTEC_DATA: ${{ github.workspace }}/data
+        run: |
+          make firmware
+          python -m pytest tests/test_renode_e2e.py -q -m slow

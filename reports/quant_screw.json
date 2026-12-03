@@ -1,0 +1,43 @@
+{
+  "cats": [
+    "screw"
+  ],
+  "ckpt": "model/artifacts/cls_screw.pt",
+  "quantized_image_auroc": 0.9202,
+  "threshold": 76009,
+  "score_off": -69430,
+  "params": 3264,
+  "weight_bytes": 3264,
+  "eval_items": 89,
+  "act_scales": {
+    "a0": 0.007874,
+    "a1": 0.030549,
+    "a2": 0.035803,
+    "a3": 0.028535,
+    "a4": 0.025988,
+    "a5": 0.019801
+  },
+  "requant": {
+    "c1": [
+      1873605,
+      30
+    ],
+    "d2": [
+      6712359,
+      30
+    ],
+    "p2": [
+      8365658,
+      30
+    ],
+    "d3": [
+      7299200,
+      30
+    ],
+    "p3": [
+      9315664,
+      30
+    ]
+  },
+  "threshold_source": "训练集良品分数 99.5 分位"
+}

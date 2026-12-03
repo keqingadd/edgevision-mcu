@@ -1,0 +1,62 @@
+{
+  "cats": [
+    "bottle",
+    "hazelnut",
+    "screw",
+    "carpet",
+    "metal_nut",
+    "transistor"
+  ],
+  "eval_items": 403,
+  "image_auroc_mean": 0.6732,
+  "image_auroc_per_cat": {
+    "bottle": 0.7808,
+    "hazelnut": 0.9098,
+    "screw": 0.8318,
+    "carpet": 0.3581,
+    "metal_nut": 0.4689,
+    "transistor": 0.6896
+  },
+  "meta": {
+    "bottle": {
+      "train_good": 209,
+      "defect_train": 37,
+      "eval_good": 20,
+      "defect_eval": 26
+    },
+    "hazelnut": {
+      "train_good": 391,
+      "defect_train": 41,
+      "eval_good": 40,
+      "defect_eval": 28
+    },
+    "screw": {
+      "train_good": 320,
+      "defect_train": 71,
+      "eval_good": 41,
+      "defect_eval": 48
+    },
+    "carpet": {
+      "train_good": 280,
+      "defect_train": 53,
+      "eval_good": 28,
+      "defect_eval": 36
+    },
+    "metal_nut": {
+      "train_good": 219,
+      "defect_train": 55,
+      "eval_good": 22,
+      "defect_eval": 38
+    },
+    "transistor": {
+      "train_good": 213,
+      "defect_train": 24,
+      "eval_good": 60,
+      "defect_eval": 16
+    }
+  },
+  "params": 3266,
+  "crop": 0.5,
+  "input": 96,
+  "epochs": 25
+}

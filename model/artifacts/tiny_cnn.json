@@ -1,0 +1,50 @@
+{
+  "cats": [
+    "bottle",
+    "hazelnut",
+    "carpet",
+    "metal_nut",
+    "screw",
+    "pill"
+  ],
+  "meta": {
+    "bottle": {
+      "train_good": 209,
+      "defect_train": 37,
+      "eval_good": 20,
+      "defect_eval": 26
+    },
+    "hazelnut": {
+      "train_good": 391,
+      "defect_train": 41,
+      "eval_good": 40,
+      "defect_eval": 28
+    },
+    "carpet": {
+      "train_good": 280,
+      "defect_train": 53,
+      "eval_good": 28,
+      "defect_eval": 36
+    },
+    "metal_nut": {
+      "train_good": 219,
+      "defect_train": 55,
+      "eval_good": 22,
+      "defect_eval": 38
+    },
+    "screw": {
+      "train_good": 320,
+      "defect_train": 71,
+      "eval_good": 41,
+      "defect_eval": 48
+    },
+    "pill": {
+      "train_good": 267,
+      "defect_train": 84,
+      "eval_good": 26,
+      "defect_eval": 57
+    }
+  },
+  "train": 2027,
+  "eval": 410
+}
