@@ -144,7 +144,7 @@ tests/          pytest：协议 / C-Python 逐位 / Renode 端到端（slow）
 
 - **只用仿真，没有实体板子**：Renode 的 1.6~2.3 s/帧是「模拟器 + 串口 36 KB 传输」的开销，**不代表 MCU 真实算力**；真机上 1.05 MMAC 在 168 MHz M4 上理论在毫秒量级，但我没有实测硬件，所以不写具体毫秒数。
 - 只覆盖 6 类；carpet 基本不可用（浮点也只有 0.53），contamination 这类弥漫性弱缺陷会漏。
-- 激活仍是 per-tensor；per-channel 激活不可直接做（相邻层 scale 不可分离），要上就得换 QAT 或每层双 scale。
+- 激活仍是 per-tensor；per-channel 激活不可直接做（相邻层 scale 不可分离），要上就得换 QAT 或每层双 scale。**QAT 已做过 8 组消融（纯 CE / 蒸馏 α0.3~3 / 从零 / lr 扫描）全部没打过 PTQ**——本模型量化间隙只有 0.0063（浮点 0.8409 → int8 0.8346），bottle 甚至 int8 反超浮点，见 [reports/qat_ablation.md](reports/qat_ablation.md)；等激活也要 per-channel 或降到更低 bit 时再上。
 - 训练集与评估集来自同一批采集条件（MVTec 单类），跨产线迁移未验证。
 
 ## 8. 简历两行（合并进 MVTec 那条）

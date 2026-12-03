@@ -73,7 +73,10 @@ def main() -> None:
     cats = [c.strip() for c in args.cats.split(",") if c.strip()]
     train_items, eval_items, _ = collect(Path(args.data), cats)
     model = TinyNet()
-    model.load_state_dict(torch.load(args.ckpt))
+    sd = torch.load(args.ckpt)
+    # QAT ckpt（model/train_qat.py 产物）带 qscale_* 缓冲，导出只认网络权重
+    sd = {k: v for k, v in sd.items() if not k.startswith("qscale_")}
+    model.load_state_dict(sd)
     model.eval()
 
     ds_tr, ds_ev = GoodDefect(train_items), GoodDefect(eval_items)
