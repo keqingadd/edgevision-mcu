@@ -86,7 +86,7 @@ def main() -> None:
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--out", default="model/artifacts/tiny_cnn.pt")
-    ap.add_argument("--report", default="reports/model_report.json")
+    ap.add_argument("--report", default="reports/tiny_cnn_report.json")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 

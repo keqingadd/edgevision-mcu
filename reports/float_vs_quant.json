@@ -13,7 +13,7 @@
   },
   "screw": {
     "float_auroc": 0.9263,
-    "int8_auroc": 0.9258,
+    "int8_auroc": 0.9261,
     "n_eval": 89,
     "n_defect": 48
   },
